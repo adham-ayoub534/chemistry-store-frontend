@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة مخازن كيمياء - كلية العلوم</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-flask"></i>
+                <span>مخازن العلوم</span>
+            </div>
+            <nav>
+                <a href="#" class="active"><i class="fas fa-th-large"></i> لوحة التحكم</a>
+                <a href="#"><i class="fas fa-vials"></i> المواد الكيميائية</a>
+                <a href="#"><i class="fas fa-exclamation-triangle"></i> تنبيهات الأمان</a>
+                <a href="#"><i class="fas fa-history"></i> سجل الاستهلاك</a>
+                <a href="#"><i class="fas fa-cog"></i> الإعدادات</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>لوحة التحكم العامة</h1>
+                <div class="user-info">
+                    <span>مرحباً، أمين المخزن</span>
+                    <img src="https://via.placeholder.com/40" alt="Admin">
+                </div>
+            </header>
+
+            <section class="stats">
+                <div class="card bg-blue">
+                    <i class="fas fa-database"></i>
+                    <h3>إجمالي المواد</h3>
+                    <p id="total-items">120</p>
+                </div>
+                <div class="card bg-orange">
+                    <i class="fas fa-hourglass-half"></i>
+                    <h3>قاربت على الانتهاء</h3>
+                    <p id="low-stock">5</p>
+                </div>
+                <div class="card bg-red">
+                    <i class="fas fa-biohazard"></i>
+                    <h3>مواد خطرة</h3>
+                    <p id="hazardous-count">12</p>
+                </div>
+            </section>
+
+            <section class="inventory">
+                <div class="table-header">
+                    <h2>قائمة المواد الحالية</h2>
+                    <button class="btn-add" onclick="openModal()"><i class="fas fa-plus"></i> إضافة مادة</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم المادة</th>
+                            <th>الصيغة</th>
+                            <th>الكمية</th>
+                            <th>الحالة</th>
+                            <th>الموقع (الرف)</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-body">
+                        </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <h3>إضافة مادة كيميائية جديدة</h3>
+            <form id="chemForm">
+                <input type="text" id="name" placeholder="اسم المادة" required>
+                <input type="text" id="formula" placeholder="الصيغة (مثال: H2SO4)" required>
+                <input type="number" id="qty" placeholder="الكمية (لتر/جرام)" required>
+                <select id="risk">
+                    <option value="safe">آمنة</option>
+                    <option value="flammable">قابلة للاشتعال</option>
+                    <option value="toxic">سامة</option>
+                </select>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">حفظ</button>
+                    <button type="button" class="btn-close" onclick="closeModal()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
